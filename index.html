@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="1週間の時間の使い方を、端末内だけでSNSに貼れるレシート画像へ変換するフロントエンド完結アプリ。"
+    >
+    <title>Life Receipt 2026 | 人生レシート</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell" data-theme="filter">
+      <header class="topbar" aria-label="アプリヘッダー">
+        <div class="brand-lockup">
+          <span class="brand-main">LIFE RECEIPT</span>
+          <span class="brand-year">2026</span>
+          <span class="brand-jp">人生レシート</span>
+        </div>
+        <div class="week-switcher" aria-label="対象期間">
+          <button class="icon-button" id="prevWeek" type="button" aria-label="前の週">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div>
+            <span class="week-label" id="weekLabel">WEEK 21</span>
+            <span class="date-label" id="dateRangeLabel">MAY 18 - MAY 24, 2026</span>
+          </div>
+          <button class="icon-button" id="nextWeek" type="button" aria-label="次の週">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="top-actions">
+          <span class="save-indicator" id="saveIndicator">AUTO SAVE</span>
+          <button class="icon-button" id="randomizeButton" type="button" aria-label="サンプルを作る">↻</button>
+          <button class="icon-button" id="resetButton" type="button" aria-label="初期値に戻す">⌫</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="control-panel" aria-labelledby="inputTitle">
+          <div class="panel-heading">
+            <div>
+              <h1 id="inputTitle">ADD YOUR HOURS</h1>
+              <p>1週間を168時間のレシートにする。</p>
+            </div>
+            <strong id="totalHoursLabel">168h</strong>
+          </div>
+
+          <div class="category-list" id="categoryList"></div>
+
+          <div class="panel-block">
+            <div class="block-title">TONE</div>
+            <div class="segmented" role="radiogroup" aria-label="トーン">
+              <button class="segment is-active" type="button" data-tone="real" aria-pressed="true">
+                <span>REAL</span>
+                <small>リアル</small>
+              </button>
+              <button class="segment" type="button" data-tone="unserious" aria-pressed="false">
+                <span>UNSERIOUS</span>
+                <small>ふざける</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-block">
+            <div class="block-title">THEME</div>
+            <div class="theme-grid" role="radiogroup" aria-label="テーマ">
+              <button class="theme-swatch is-active" type="button" data-theme="filter" aria-pressed="true">
+                <span class="swatch swatch-filter"></span>
+                <strong>2016 FILTER</strong>
+              </button>
+              <button class="theme-swatch" type="button" data-theme="glitch" aria-pressed="false">
+                <span class="swatch swatch-glitch"></span>
+                <strong>GLITCHY GLAM</strong>
+              </button>
+              <button class="theme-swatch" type="button" data-theme="poet" aria-pressed="false">
+                <span class="swatch swatch-poet"></span>
+                <strong>POETCORE</strong>
+              </button>
+              <button class="theme-swatch" type="button" data-theme="tea" aria-pressed="false">
+                <span class="swatch swatch-tea"></span>
+                <strong>REALI-TEA</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="export-actions">
+            <button class="primary-action" id="exportButton" type="button">
+              <span aria-hidden="true">⇩</span>
+              EXPORT RECEIPT
+            </button>
+            <button class="secondary-action" id="copyButton" type="button">
+              <span aria-hidden="true">⧉</span>
+              COPY IMAGE
+            </button>
+            <button class="dark-action" id="shareButton" type="button">
+              <span aria-hidden="true">⇧</span>
+              SHARE
+            </button>
+          </div>
+        </section>
+
+        <section class="receipt-stage" aria-label="レシートプレビュー">
+          <div class="receipt-card" id="receiptCard">
+            <div class="receipt-tape tape-top"></div>
+            <div class="receipt-top">
+              <p class="receipt-title">LIFE RECEIPT 2026</p>
+              <p class="receipt-subtitle">人生レシート</p>
+              <span id="receiptWeek">WEEK 21</span>
+            </div>
+            <div class="dash-line"></div>
+            <div class="receipt-period" id="receiptPeriod">MAY 18 - MAY 24, 2026</div>
+            <div class="dash-line"></div>
+            <div class="receipt-total-row">
+              <div>
+                <span>TOTAL HOURS</span>
+                <small id="receiptSummary">今週も、おつかれさまでした。</small>
+              </div>
+              <strong id="receiptTotal">168h</strong>
+            </div>
+            <div class="dash-line"></div>
+            <div class="receipt-table-head">
+              <span>ITEM</span>
+              <span>HOURS</span>
+              <span>%</span>
+            </div>
+            <div class="receipt-items" id="receiptItems"></div>
+            <div class="dash-line"></div>
+            <div class="receipt-math">
+              <div><span>SUBTOTAL（使った時間）</span><strong id="subtotalValue">168h</strong></div>
+              <div><span>EMOTIONAL TAX（考えすぎ）</span><strong id="taxValue">+9h</strong></div>
+              <div><span>RECOVERY CREDIT（回復した）</span><strong id="creditValue">-12h</strong></div>
+            </div>
+            <div class="receipt-grand-total">
+              <span>TOTAL</span>
+              <strong id="adjustedTotal">165h</strong>
+            </div>
+            <p class="receipt-caption" id="receiptCaption">ちゃんと生きてる。えらい！</p>
+            <div class="barcode" aria-hidden="true"></div>
+            <p class="receipt-route">LIFE &gt; SCROLL &gt; CREATE &gt; CONNECT &gt; RECOVER &gt; REPEAT</p>
+            <p class="receipt-footer">LOCAL ONLY ・ あなただけのレシートです　♥ THANK YOU!</p>
+            <div class="receipt-torn-edge" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <aside class="insights-panel" aria-labelledby="insightsTitle">
+          <div class="insights-heading">
+            <span aria-hidden="true">✦</span>
+            <h2 id="insightsTitle">WEEKLY INSIGHTS</h2>
+          </div>
+
+          <section class="insight-box">
+            <h3>TIME RATIO</h3>
+            <div class="ratio-layout">
+              <div class="donut" id="donutChart" aria-label="時間比率チャート"></div>
+              <div class="ratio-list" id="ratioList"></div>
+            </div>
+          </section>
+
+          <section class="insight-box">
+            <div class="box-row">
+              <h3>VIBE TAGS</h3>
+              <button class="mini-button" id="shuffleTagsButton" type="button" aria-label="タグを更新">+</button>
+            </div>
+            <div class="tag-list" id="tagList"></div>
+          </section>
+
+          <section class="insight-box">
+            <div class="box-row">
+              <h3>PRIVACY</h3>
+              <span class="status-chip">LOCAL ONLY</span>
+            </div>
+            <p class="muted-copy">このデータはあなたの端末にのみ保存されます。</p>
+          </section>
+
+          <section class="insight-box share-box">
+            <div class="box-row">
+              <h3>SHARE CAPTION</h3>
+              <span id="captionCount">0 / 200</span>
+            </div>
+            <label class="visually-hidden" for="shareCaption">共有文</label>
+            <textarea id="shareCaption" maxlength="200"></textarea>
+            <p class="muted-copy">ハッシュタグはそのまま使えます。</p>
+          </section>
+
+          <section class="tip-box">
+            <strong>TIP</strong>
+            <p>スライダーを動かすと、レシートと画像書き出しがリアルタイムで更新されます。</p>
+          </section>
+        </aside>
+      </main>
+
+      <canvas id="exportCanvas" width="1200" height="1800" aria-hidden="true"></canvas>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
